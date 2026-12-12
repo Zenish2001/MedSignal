@@ -27,7 +27,7 @@ The same entry point works under `spark-submit` with the jar built by `sbt pipel
 
 ```sh
 sbt pipeline/assembly
-spark-submit --class medsignal.run.Main pipeline/target/scala-2.13/medsignal-pipeline-assembly-0.1.0.jar run daily
+spark-submit --class medsignal.run.Main pipeline/target/scala-2.13/medsignal-pipeline-assembly-1.0.0.jar run daily
 ```
 
 The Docker Compose setup ([section 8](#8-docker-compose)) runs the pipeline this way, inside a Spark image.
