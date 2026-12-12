@@ -1,5 +1,7 @@
 # MedSignal
 
+[![CI](https://github.com/snithinbabunaidu/MedSignal/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/snithinbabunaidu/MedSignal/actions/workflows/ci.yml)
+
 A medication safety signal monitor for a hospital pharmacy, built with Scala and Apache Spark.
 
 CSYE 7200 Big-Data Systems Engineering Using Scala, Fall 2026 (Professor Robin Hillyard).
@@ -13,6 +15,10 @@ A pharmacy safety officer watches a formulary of 152 drugs. MedSignal gives them
 3. What has changed since yesterday?
 
 Every flag links to the report counts and the exact label passage behind it. Reports are not proof of cause: a signal is a prompt for review.
+
+![The Today page](docs/images/today.png)
+
+![The Signals page](docs/images/signals.png)
 
 ## Quick start with Docker
 
@@ -54,7 +60,7 @@ The app reads the serving database that the last stage of every run, `publish.se
 
 ## How it works
 
-FAERS, RxNorm, DailyMed labels and openFDA recalls are parsed into Delta Lake tables in three layers: raw (as received), clean (one row per real thing, every drug resolved once to an RxNorm `rxcui`) and results (the ontology: `Drug`, `Label`, `LabeledReaction`, `AdverseEventStat`, `Signal`, `Recall`, `ChangeEvent`, `TriageDecision`). Signals are ranked by disproportionality statistics. Labels are read by a rule-based dictionary matcher with negation rules, with no LLM or other AI step, so every result stores the sentence it came from. A publish step copies the formulary's results into a small database that an http4s API and five web pages read.
+FAERS, RxNorm, DailyMed labels and openFDA recalls are parsed into Delta Lake tables in three layers: raw (as received), clean (one row per real thing, every drug resolved once to an RxNorm `rxcui`) and results (the ontology: `Drug`, `Label`, `LabeledReaction`, `AdverseEventStat`, `Signal`, `Recall`, `ChangeEvent`, `TriageDecision`). Signals are ranked by disproportionality statistics. Labels are read by a rule-based dictionary matcher with negation rules, with no LLM or other AI step, so every result stores the sentence it came from. A publish step copies the formulary's results into a small database that an http4s API and six web pages read.
 
 One page with both diagrams: [docs/architecture-note.md](docs/architecture-note.md). The full design: [docs/architecture.md](docs/architecture.md).
 
