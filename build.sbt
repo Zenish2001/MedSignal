@@ -2,7 +2,7 @@
 // so there is no dependsOn between them. Versions are recorded in docs/results/F1.md.
 
 ThisBuild / organization := "medsignal"
-ThisBuild / version := "0.1.0"
+ThisBuild / version := "1.0.0"
 
 // ---- Scala versions
 val scala213 = "2.13.18" // TableParser 1.7.2 is built with 2.13.18; Spark 4.0.5 with 2.13.16
