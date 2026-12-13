@@ -62,6 +62,24 @@ The app reads the serving database that the last stage of every run, `publish.se
 
 FAERS, RxNorm, DailyMed labels and openFDA recalls are parsed into Delta Lake tables in three layers: raw (as received), clean (one row per real thing, every drug resolved once to an RxNorm `rxcui`) and results (the ontology: `Drug`, `Label`, `LabeledReaction`, `AdverseEventStat`, `Signal`, `Recall`, `ChangeEvent`, `TriageDecision`). Signals are ranked by disproportionality statistics. Labels are read by a rule-based dictionary matcher with negation rules, with no LLM or other AI step, so every result stores the sentence it came from. A publish step copies the formulary's results into a small database that an http4s API and six web pages read.
 
+```mermaid
+flowchart LR
+  F[FAERS] --> TP[TableParser in Spark]
+  R[RxNorm, Part D, formulary, FDA warning list] --> TP
+  D[DailyMed labels] --> XD[labels module, XmlDoc]
+  E[openFDA recalls, trials] --> SJ[Spark JSON reader]
+  TP --> RAW[(raw)]
+  XD -->|JSON Lines| RAW
+  SJ --> RAW
+  RAW --> CL[(clean)]
+  CL --> RS[(results)]
+  RS -->|publish| DB[(serving DB)]
+  DB --> API[http4s API]
+  API --> UI[web pages]
+  API -.->|triage decisions| DB
+  DB -.->|triage, next run| RS
+```
+
 One page with both diagrams: [docs/architecture-note.md](docs/architecture-note.md). The full design: [docs/architecture.md](docs/architecture.md).
 
 ## Modules
@@ -125,3 +143,14 @@ Branches, commit messages, pull requests and the definition of done: [CONTRIBUTI
 ## Team
 
 Two engineers. Nithin Naidu owns FAERS, drug identity, signals, the backtest, the ranking model, the run orchestrator, the quality checks, the publish job and deployment. Zenish owns labels, recalls, the change feed, the API, the web pages, CI and the setup guide. The formulary, the FDA warning list, the checked set and delivery are shared.
+
+## Acknowledgements
+
+Thank you to Professor Robin Hillyard ([@rchillyard](https://github.com/rchillyard)). We were the only two students in CSYE 7200 this term, and he guided us closely through the course, from learning the material to shaping the architecture of MedSignal.
+
+What we learned in the course shows up across the project:
+
+- **Scala throughout:** Scala 2.13 for the Spark pipeline, Scala 3.9 for the label reader and the web app.
+- **Spark at scale:** 232 million FAERS data lines go into Delta Lake, and one measured optimisation took a pipeline from 198.0 s to 58.6 s on 8 of the 49 quarters ([optimisation log](docs/optimization-log.md)).
+- **Functional design:** monoids, monads and other structures, with their laws checked in tests ([functional design](docs/functional-design.md)).
+- **His libraries:** [TableParser](https://github.com/rchillyard/TableParser) reads the delimited files and [XmlDoc](https://github.com/rchillyard/XmlDoc) reads the label XML.
