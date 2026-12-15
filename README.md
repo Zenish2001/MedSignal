@@ -144,6 +144,19 @@ Branches, commit messages, pull requests and the definition of done: [CONTRIBUTI
 
 Two engineers. Nithin Naidu owns FAERS, drug identity, signals, the backtest, the ranking model, the run orchestrator, the quality checks, the publish job and deployment. Zenish owns labels, recalls, the change feed, the API, the web pages, CI and the setup guide. The formulary, the FDA warning list, the checked set and delivery are shared.
 
+## Contributors
+
+MedSignal was built together by a two-person team. Both are co-authors of the project.
+
+| Contributor | GitHub | Main areas |
+|---|---|---|
+| Nithin Naidu | [@snithinbabunaidu](https://github.com/snithinbabunaidu) | FAERS ingestion and deduplication, drug identity (RxNorm), disproportionality statistics and signals, drug-pair and class-effect signals, backtest and MLlib ranking, run orchestrator, quality checks, serving publish job, insights page and API |
+| Zenish Borad | [@Zenish2001](https://github.com/Zenish2001) | DailyMed label pipeline (SPL to JSON Lines, sentence splitter, negation rules, broadcast trie matcher, extraction scoring), openFDA recall ingestion, label change feed, trial adverse events and evidence panel, serving database API, web pages, CI and setup guide |
+
+Shared: the Part D formulary, the FDA warning list, the checked label set, the acceptance report and delivery.
+
+The original repository is [snithinbabunaidu/MedSignal](https://github.com/snithinbabunaidu/MedSignal); this copy keeps its full commit history.
+
 ## Acknowledgements
 
 Thank you to Professor Robin Hillyard ([@rchillyard](https://github.com/rchillyard)). We were the only two students in CSYE 7200 this term, and he guided us closely through the course, from learning the material to shaping the architecture of MedSignal.
